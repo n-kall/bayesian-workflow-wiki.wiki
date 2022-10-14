@@ -2,7 +2,9 @@
 
 - Use `ggplot2`
 - Colour schemes: `RColorBrewer` or `viridisLite`
+  - [Paul Tol](https://personal.sron.nl/~pault/) has also done a lot of work on colour-blind friendly schema 
 - Use `patchwork` to join ggplot objects together
 - Use `tikzDevice` to save a ggplot object as .tex file, then use `\input{}` in latex to read in the figure at the appropriate place
 - RStudio: Tools -> Global Options -> Sweave -> LaTeX Editing and Compilation -> Use tinytex when compiling .tex files.
+
 # Python
