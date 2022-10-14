@@ -19,6 +19,9 @@ devtools::install_github("stan-dev/cmdstanr")
 
 cmdstanr::install_cmdstan()
 
+# test the example, if it doesn't work on triton do `module load gcc` and reopen R
+cmdstanr::cmdstanr_example()
+
 ```
 
 There's slight syntax difference from RStan:
