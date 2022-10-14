@@ -21,6 +21,14 @@ cmdstanr::install_cmdstan()
 
 ```
 
+There's slight syntax difference from RStan:
+```
+m <- cmdstan_model("path/to/model_code.stan")
+
+f <- m$sample(data = ...)
+```
+
+
 `posterior` is very useful here too.
 
 # Python
