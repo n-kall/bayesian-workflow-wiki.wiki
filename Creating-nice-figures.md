@@ -1,0 +1,8 @@
+# R
+
+- Use `ggplot2`
+- Colour schemes: `RColorBrewer` or `viridisLite`
+- Use `patchwork` to join ggplot objects together
+- Use `tikzDevice` to save a ggplot object as .tex file, then use `\input{}` in latex to read in the figure at the appropriate place
+
+# Python
