@@ -1,0 +1,7 @@
+- [projpred](https://github.com/stan-dev/projpred)
+- [priorsense](https://github.com/n-kall/priorsense)
+- [kulprit](https://github.com/yannmclatchie/kulprit)
+- [kulprit](https://github.com/stan-dev/loo)
+- [posterior](https://github.com/stan-dev/posterior)
+- [arviz](https://github.com/arviz-devs/arviz)
+- [iwmm](https://github.com/topipa/iwmm)
