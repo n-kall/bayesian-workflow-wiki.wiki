@@ -1,1 +1,1 @@
-I absolutely recommend using something like [zotero](https://www.zotero.org/). If you don't yet, start doing it yesterday!
+I (Niko) absolutely recommend using something like [zotero](https://www.zotero.org/). If you don't yet, start doing it yesterday!
