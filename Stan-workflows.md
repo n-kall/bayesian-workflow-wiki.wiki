@@ -36,6 +36,8 @@ f <- m$sample(data = ...)
 
 # Python
 
+I (Niko) have only had good experiences with [cmdstanpy](https://mc-stan.org/cmdstanpy/) and only bad experiences with pystan.
+
 # Julia
 
 I (Niko) have been mainly using Julia+Stan via [AdvancedHMC](https://github.com/TuringLang/AdvancedHMC.jl) combined with [BridgeStan](https://github.com/roualdes/bridgestan). **BridgeStan currently does not support editing stan files and "just" recompiling/reloading them**, and probably never will do so. So be aware of that if you use it. BridgeStan is also relatively new, so expect some bugs.
