@@ -40,7 +40,7 @@ I (Niko) have only had good experiences with [cmdstanpy](https://mc-stan.org/cmd
 
 # Julia
 
-I (Niko) have been mainly using Julia+Stan via [AdvancedHMC](https://github.com/TuringLang/AdvancedHMC.jl) combined with [BridgeStan](https://github.com/roualdes/bridgestan). **BridgeStan currently does not support editing stan files and "just" recompiling/reloading them**, and probably never will do so. So be aware of that if you use it. BridgeStan is also relatively new, so expect some bugs.
+I (Niko) have been mainly using Julia+Stan via [AdvancedHMC](https://github.com/TuringLang/AdvancedHMC.jl) combined with [BridgeStan](https://github.com/roualdes/bridgestan). [**BridgeStan currently does not support editing stan files and "just" recompiling/reloading them**, and probably never will do so](https://github.com/roualdes/bridgestan/issues/36). So be aware of that if you use it. BridgeStan is also relatively new, so expect some bugs.
 
 Another alternative (which I haven't tried) should be [Stan.jl](https://github.com/StanJulia/Stan.jl). I don't think Stan.jl supports un/constraining, which is one of the requirements I had.
 
