@@ -38,3 +38,8 @@ f <- m$sample(data = ...)
 
 # Julia
 
+I (Niko) have been mainly using Julia+Stan via [AdvancedHMC](https://github.com/TuringLang/AdvancedHMC.jl) combined with [BridgeStan](https://github.com/roualdes/bridgestan). **BridgeStan currently does not support editing stan files and "just" recompiling/reloading them**, and probably never will do so. So be aware of that if you use it. BridgeStan is also relatively new, so expect some bugs.
+
+Another alternative (which I haven't tried) should be [Stan.jl](https://github.com/StanJulia/Stan.jl). I don't think Stan.jl supports un/constraining, which is one requirements I had.
+
+Whatever you do, use [Revise.jl](https://timholy.github.io/Revise.jl/stable/).
