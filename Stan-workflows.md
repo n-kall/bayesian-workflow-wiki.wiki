@@ -31,6 +31,17 @@ m <- cmdstan_model("path/to/model_code.stan")
 f <- m$sample(data = ...)
 ```
 
+If one is attached to RStan objects for the rest of their workflow, but feel left out of the computational advantages of CmdStanR, one can convert a model fitted in CmdStanR to RStan with the method
+```R
+to.rstan <- function(fit) rstan::read_stan_csv(fit$output_files())
+
+rstan_model <- rstan(
+  cmdstanr_model$sample(
+    data = data, chains = 4, parallel_chains = 4, refresh = 0
+  )
+)
+```
+
 
 `posterior` is very useful here too.
 
