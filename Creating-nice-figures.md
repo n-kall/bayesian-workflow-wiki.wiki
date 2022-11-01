@@ -15,3 +15,7 @@
 # LaTeX
 
 - [Colour directory](https://latexcolor.com/)
+
+# Aalto "Visual Design Guidelines"
+
+- https://materialbank.aalto.fi/l/0207338b-a1c5-48af-8017-a1be012d05f6
