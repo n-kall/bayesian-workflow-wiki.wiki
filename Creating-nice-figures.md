@@ -11,3 +11,7 @@
 # Python
 
 - Use [`plotnine`](https://plotnine.readthedocs.io/en/stable/index.html)
+
+# LaTeX
+
+- [Colour directory](https://latexcolor.com/)
