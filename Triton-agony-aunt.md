@@ -115,3 +115,17 @@ srun Rscript ./R/experiment.R
 ### Saving data
 
 Note in this above example that for a parallelised process we first concatenate the data from all parallel runs before writing to csv. This is helps avoid confusion in memory access.
+
+# Cookiecutter template
+
+To set up a research project utilizing Triton, you can use [this](https://github.com/LeeviLindgren/cookiecutter-R-triton) cookiecutter template to initialize a directory with (roughly) the structure proposed. In nutshell, cookiecutter creates projects from templates (template = cookiecutter) and aims to reduce the amount of boilerplate code you need to write. 
+
+You can install cookiecutter with pip:
+```
+pip install cookiecutter
+``` 
+and then run 
+```
+cookiecutter gh:LeeviLindgren/cookiecutter-R-triton
+``` 
+on the folder in which you wish to create the new project. Cookiecutter will ask you to fill in some details such as your name and the project name. Cookiecutter will create a new directory with the name you provided with a `README.md`-file which should help get you started. For instance, it shows how you can run an example job in Triton (or any other cluster using Slurm.)
