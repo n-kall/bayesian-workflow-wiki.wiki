@@ -140,7 +140,7 @@ Triton's interface to Containers (e.g., Docker) is Singularity, which can also r
 
 ### Singularity Cache
 
-By default, Singularity will use your home folder to store the downloaded image and as a build cache. However, this will use up your storage quota almost immediately. Instead, we'll configure Singularity to use your scratch (work) directory for this. In the terminal run following commands:
+By default, Singularity will use your home folder to store the downloaded image and as a build cache. However, this will use up your storage quota almost immediately. Instead, we'll configure Singularity to use your scratch (work) directory for this. In the terminal run the following commands:
 ```sh
 # Set environment variables in .bashrc so they are loaded when opening shell
 echo "export APPTAINER_CACHEDIR=\$WRKDIR/singularity_cache" >> ~/.bashrc
@@ -194,7 +194,7 @@ The command:
 singularity run -B /scratch,/m,/l,/share docker://andrjohns/stan-triton
 ```
 
-Will download the Stan Docker image to the newly-created cache directory, convert it to a Singularity image that Triton can run, and then execute the `Rscript` command within the container. The `-B /scratch:/scratch` option mounts Triton's `/scratch` filesystem within the image so that you can access your work directory, and so that `cmdstanr` can access the CmdStan installation in `/scratch/cs/bayes_ave`.
+Will download the Stan Docker image to the newly-created cache directory, convert it to a Singularity image that Triton can run, and then execute the `Rscript` command within the container. The `-B /scratch,/m,/l,/share` option mounts Triton's filesystems within the image so that you can access your work directory, and so that `cmdstanr` can access the CmdStan installation in `/scratch/cs/bayes_ave`.
 
 The first call to `singularity` will take a few minutes to complete this downloading and conversion process. However, the result is then cached in the directory that you created earlier, so subsequent calls are almost immediate.
 
@@ -205,13 +205,16 @@ The added `singularity run ...` command can be a little verbose, and there is th
 # Configure the Triton filesystems to be mounted in the image
 echo "export SINGULARITY_BIND=/scratch,/m,/l,/share" >> ~/.bashrc
 
+# Create aliases analogous to 'srun' and 'sinteractive'
 # The "$@" will allow us to pass additional arguments to the alias when calling
 echo "srun_stan() { singularity run \"\$@\" docker://andrjohns/stan-triton ; }" >> ~/.bashrc
 echo "sinteractive_stan() { singularity shell \"\$@\" docker://andrjohns/stan-triton ; }" >> ~/.bashrc
+
+# Make aliases available in current session
 source ~/.bashrc
 ```
 
-This has now created the `srun_stan` to replace the `singularity run ...` call (note again that you only need to run this once). Now when you want to change your Triton scripts to use the image, you would simply change:
+This has now created the `srun_stan` alias to replace the `singularity run ...` call (note again that you only need to run this once). Now when you want to change your Triton scripts to use the image, you would simply change:
 ```sh
 srun Rscript ./R/experiment.R
 ```
@@ -231,7 +234,7 @@ You are likely to run into errors, as the R packages would have been compiled ag
 
 If you need additional R packages not available in the image, you have two options. Firstly, you can open a PR to add the libraries to the image itself: https://github.com/andrjohns/stan-triton/
 
-Alternatively, you can use the build the R packages under the Stan image and have them stored in a local library in your home/work directory that the image can then re-use later.
+Alternatively, you can build the R packages under the Stan image and have them stored in a local library in your home/work directory that the image can then re-use later.
 
 First, create a folder where you want to store your R packages, the following examples will use your work directory:
 ```sh
