@@ -30,6 +30,8 @@ m <- cmdstan_model("path/to/model_code.stan")
 f <- m$sample(data = ...)
 ```
 
+`output_dir` determines where to save the cmdstan csv files.
+
 If one is attached to RStan objects for the rest of their workflow, but feel left out of the computational advantages of CmdStanR, one can convert a model fitted in CmdStanR to RStan with the method
 ```R
 to.rstan <- function(fit) rstan::read_stan_csv(fit$output_files())
