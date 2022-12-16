@@ -1,0 +1,1 @@
+ Web app to visualize the univariate distributions in Stan by Rok Cesnovar. [Link](https://github.com/rok-cesnovar/stan-distributions)
