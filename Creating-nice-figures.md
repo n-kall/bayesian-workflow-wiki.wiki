@@ -8,6 +8,7 @@
 - Use `tikzDevice` to save a ggplot object as .tex file, then use `\input{}` in latex to read in the figure at the appropriate place
 - RStudio: Tools -> Global Options -> Sweave -> LaTeX Editing and Compilation -> Use tinytex when compiling .tex files.
 - Use `geom_function()` for plotting analytical distributions 
+- ggplot2 tricks: https://github.com/teunbrand/ggplot_tricks#readme
 
 # Python
 
