@@ -1,5 +1,6 @@
 - [arviz](https://github.com/arviz-devs/arviz)
 - [bayesplot](https://github.com/stan-dev/bayesplot)
+- [bayesflow](https://github.com/TeemuSailynoja/bayesflow)
 - [brms](https://github.com/paul-buerkner/brms)
 - [cmdstanr](https://github.com/stan-dev/cmdstanr)
 - [iwmm](https://github.com/topipa/iwmm)
