@@ -18,7 +18,8 @@ Add packages for different programming languages here:
 
 # julia
 
-- arviz.jl
-- turing.jl
-- paretosmooth.jl
-- psis.jl
+- _**Revise.jl**_
+- Arviz.jl
+- Turing.jl / AdvancedHMC.jl
+- ParetoSmooth.jl
+- PSIS.jl
