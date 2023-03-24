@@ -21,5 +21,6 @@ Add packages for different programming languages here:
 - _**Revise.jl**_
 - Arviz.jl
 - Turing.jl / AdvancedHMC.jl
+- BridgeStan.jl
 - ParetoSmooth.jl
 - PSIS.jl
