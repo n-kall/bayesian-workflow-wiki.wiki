@@ -11,6 +11,7 @@ Add packages for different programming languages here:
 
 # julia
 
-- arviz
-- turing
-- 
+- arviz.jl
+- turing.jl
+- paretosmooth.jl
+- psis.jl
