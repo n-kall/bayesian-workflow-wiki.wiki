@@ -7,6 +7,7 @@ Add packages for different programming languages here:
 - projpred
 - posterior
 - bayesplot
+- [priorsense](https://github.com/n-kall/priorsense)
 
 
 # python
