@@ -5,6 +5,7 @@ Add packages for different programming languages here:
 - brms
 - loo
 - projpred
+- posterior
 - bayesplot
 
 
