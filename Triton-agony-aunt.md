@@ -153,21 +153,7 @@ source ~/.bashrc
 mkdir $APPTAINER_CACHEDIR
 ```
 
-Alternatively for zsh:
 
-```
-# User specific aliases and functions
-export APPTAINER_CACHEDIR=$WRKDIR/singularity_cache
-export SINGULARITY_CACHEDIR=$WRKDIR/singularity_cache
-export SINGULARITY_BIND=/scratch,/m,/l,/share
-srun_stan() { singularity exec docker://andrjohns/stan-triton "$@"; }
-sinteractive_stan() { singularity shell "$@" docker://andrjohns/stan-triton ; }
-export APPTAINER_CACHEDIR=$WRKDIR/singularity_cache
-export SINGULARITY_CACHEDIR=$WRKDIR/singularity_cache
-export R_LIBS_USER=$WRKDIR/r-singularity
-
-
-```
 
 The above only needs to be run once.
 
@@ -229,6 +215,23 @@ echo "sinteractive_stan() { singularity shell \"\$@\" docker://andrjohns/stan-tr
 # Make aliases available in current session
 source ~/.bashrc
 ```
+
+Alternatively for zsh:
+
+```
+# User specific aliases and functions
+export APPTAINER_CACHEDIR=$WRKDIR/singularity_cache
+export SINGULARITY_CACHEDIR=$WRKDIR/singularity_cache
+export SINGULARITY_BIND=/scratch,/m,/l,/share
+srun_stan() { singularity exec docker://andrjohns/stan-triton "$@"; }
+sinteractive_stan() { singularity shell "$@" docker://andrjohns/stan-triton ; }
+export APPTAINER_CACHEDIR=$WRKDIR/singularity_cache
+export SINGULARITY_CACHEDIR=$WRKDIR/singularity_cache
+export R_LIBS_USER=$WRKDIR/r-singularity
+
+
+```
+
 
 This has now created the `srun_stan` alias to replace the `singularity run ...` call (note again that you only need to run this once). Now when you want to change your Triton scripts to use the image, you would simply change:
 ```sh
