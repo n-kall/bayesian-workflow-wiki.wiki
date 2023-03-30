@@ -153,6 +153,22 @@ source ~/.bashrc
 mkdir $APPTAINER_CACHEDIR
 ```
 
+Alternatively for zsh:
+
+```
+# User specific aliases and functions
+export APPTAINER_CACHEDIR=$WRKDIR/singularity_cache
+export SINGULARITY_CACHEDIR=$WRKDIR/singularity_cache
+export SINGULARITY_BIND=/scratch,/m,/l,/share
+srun_stan() { singularity exec docker://andrjohns/stan-triton "$@"; }
+sinteractive_stan() { singularity shell "$@" docker://andrjohns/stan-triton ; }
+export APPTAINER_CACHEDIR=$WRKDIR/singularity_cache
+export SINGULARITY_CACHEDIR=$WRKDIR/singularity_cache
+export R_LIBS_USER=$WRKDIR/r-singularity
+
+
+```
+
 The above only needs to be run once.
 
 ## Using the Image
