@@ -23,6 +23,11 @@ cmdstanr::install_cmdstan()
 cmdstanr::cmdstanr_example()
 ```
 
+Use for brms backend:
+```R
+options(brms.backend = "cmdstanr")
+```
+
 There's slight syntax difference from RStan:
 ```R
 m <- cmdstan_model("path/to/model_code.stan")
