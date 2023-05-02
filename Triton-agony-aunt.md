@@ -179,7 +179,14 @@ Will execute the `Rscript` command within the container. You can replace this `R
 
 ### R Packages
 
-Because the compiler toolchain and system libraries will differ between the image and the Triton cluster itself, mixing R packages built under Triton with those built under the image can result in errors when calling them. Instead, make sure that you only install packages using the image, and do not mount your own package library. The R package library for the image is stored in the `/scratch/cs/bayes_ave/R/library` folder, rather than within the image itself, so you can install packages as needed.
+Because the compiler toolchain and system libraries will differ between the image and the Triton cluster itself, mixing R packages built under Triton with those built under the image can result in errors when calling them. Instead, make sure that you only install packages using the image, and do not mount your own package library. The image is configured to install packages within your `/scratch` directory, but you need to first create the folder otherwise R will not recognise it. 
+
+To do so, run:
+```sh
+mkdir -p /scratch/work/${USER}/stan-triton/R/library
+```
+
+Then you can install and use R packages as usual
 
 ### OpenCL Acceleration
 
