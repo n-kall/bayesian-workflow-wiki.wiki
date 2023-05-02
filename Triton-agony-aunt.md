@@ -134,28 +134,7 @@ on the folder in which you wish to create the new project. Cookiecutter will ask
 
 Given the multitude of installation approaches and optimisations available for Stan and its interfaces, we've put together a Docker image with the latest versions of `cmdstanr` and `rstan` installed and maximally optimised.
 
-Triton's interface to Containers (e.g., Docker) is Singularity, which can also run Docker containers with no extra configuration.
-
-## Preparation
-
-### Singularity Cache
-
-By default, Singularity will use your home folder to store the downloaded image and as a build cache. However, this will use up your storage quota almost immediately. Instead, we'll configure Singularity to use your scratch (work) directory for this. In the terminal run the following commands:
-```sh
-# Set environment variables in .bashrc so they are loaded when opening shell
-echo "export APPTAINER_CACHEDIR=\$WRKDIR/singularity_cache" >> ~/.bashrc
-echo "export SINGULARITY_CACHEDIR=\$WRKDIR/singularity_cache" >> ~/.bashrc
-
-# Set the environment variables for the current session
-source ~/.bashrc
-
-# Create the cache directory
-mkdir $APPTAINER_CACHEDIR
-```
-
-
-
-The above only needs to be run once.
+Triton's interface to Containers (e.g., Docker) is Singularity, which can also run Docker containers with no extra configuration. The image and its R packages are stored in the `/scratch/cs/bayes_ave` folder, so you don't need to build or store the image in your own storage directory.
 
 ## Using the Image
 
@@ -188,92 +167,39 @@ To run this analysis using the image, we simply replace the `srun` command with 
 export OMP_NUM_THREADS=1
 
 # Run R scripts
-singularity run -B /scratch,/m,/l,/share docker://andrjohns/stan-triton Rscript ./R/experiment.R
+singularity run -B /scratch,/m,/l,/share /scratch/cs/bayes_ave/stan-triton.sif Rscript ./R/experiment.R
 ```
 
 The command:
 ```sh
-singularity run -B /scratch,/m,/l,/share docker://andrjohns/stan-triton
+singularity run -B /scratch,/m,/l,/share /scratch/cs/bayes_ave/stan-triton.sif
 ```
 
-Will download the Stan Docker image to the newly-created cache directory, convert it to a Singularity image that Triton can run, and then execute the `Rscript` command within the container. The `-B /scratch,/m,/l,/share` option mounts Triton's filesystems within the image so that you can access your work directory, and so that `cmdstanr` can access the CmdStan installation in `/scratch/cs/bayes_ave`.
+Will execute the `Rscript` command within the container. You can replace this `Rscript ...` command with whichever command you want to run in the container. The `-B /scratch,/m,/l,/share` option mounts Triton's filesystems within the image so that you can access your work directory, and so that `cmdstanr` can access the CmdStan installation in `/scratch/cs/bayes_ave`.
 
-The first call to `singularity` will take a few minutes to complete this downloading and conversion process. However, the result is then cached in the directory that you created earlier, so subsequent calls are almost immediate.
+### R Packages
 
-## Command Alias
+Because the compiler toolchain and system libraries will differ between the image and the Triton cluster itself, mixing R packages built under Triton with those built under the image can result in errors when calling them. Instead, make sure that you only install packages using the image, and do not mount your own package library. The R package library for the image is stored in the `/scratch/cs/bayes_ave/R/library` folder, rather than within the image itself, so you can install packages as needed.
 
-The added `singularity run ...` command can be a little verbose, and there is the risk of typos or missing options. To simplify this, you can create an "alias" which replaces the verbose call with something simpler. In your terminal, run:
+### OpenCL Acceleration
+
+To use OpenCL/GPU acceleration within the image, you need to both request a GPU partition in your analysis script and launch the image with GPU support. Using the same example script from above, this is done by adding `#SBATCH --gres=gpu:1` to the configuration header, and adding `--nv` to the singularity call:
 ```sh
-# Configure the Triton filesystems to be mounted in the image
-echo "export SINGULARITY_BIND=/scratch,/m,/l,/share" >> ~/.bashrc
+#!/bin/bash
+#SBATCH --time=00:10:00
+#SBATCH --cpus-per-task=3
+#SBATCH --mem=1G
+#SBATCH --gres=gpu:1
+#SBATCH --output=./out/experiment.out
 
-# Create aliases analogous to 'srun' and 'sinteractive'
-# The "$@" will allow us to pass additional arguments to the alias when calling
-echo "srun_stan() { singularity run \"\$@\" docker://andrjohns/stan-triton ; }" >> ~/.bashrc
-echo "sinteractive_stan() { singularity shell \"\$@\" docker://andrjohns/stan-triton ; }" >> ~/.bashrc
+# Set the number of OpenMP-threads to 1,
+# as we're using parallel for parallelization
+export OMP_NUM_THREADS=1
 
-# Make aliases available in current session
-source ~/.bashrc
+# Run R scripts
+singularity run --nv -B /scratch,/m,/l,/share /scratch/cs/bayes_ave/stan-triton.sif Rscript ./R/experiment.R
 ```
 
-Alternatively for zsh:
+The `--nv` option is critical here, otherwise Triton will not provide GPU access to the image. 
 
-```
-# User specific aliases and functions
-export APPTAINER_CACHEDIR=$WRKDIR/singularity_cache
-export SINGULARITY_CACHEDIR=$WRKDIR/singularity_cache
-export SINGULARITY_BIND=/scratch,/m,/l,/share
-srun_stan() { singularity exec docker://andrjohns/stan-triton "$@"; }
-sinteractive_stan() { singularity shell "$@" docker://andrjohns/stan-triton ; }
-export APPTAINER_CACHEDIR=$WRKDIR/singularity_cache
-export SINGULARITY_CACHEDIR=$WRKDIR/singularity_cache
-export R_LIBS_USER=$WRKDIR/r-singularity
-
-
-```
-
-
-This has now created the `srun_stan` alias to replace the `singularity run ...` call (note again that you only need to run this once). Now when you want to change your Triton scripts to use the image, you would simply change:
-```sh
-srun Rscript ./R/experiment.R
-```
-to:
-```sh
-srun_stan Rscript ./R/experiment.R
-```
-
-## Using an External R Package Directory
-
-While it is possible to pass an external R package directory to the image by specifying the `R_LIBS_USER` environment variable, for example:
-```sh
-srun-stan --env R_LIBS_USER=$HOME/R/x86_64-pc-linux-gnu-library/4.1 ...
-```
-
-You are likely to run into errors, as the R packages would have been compiled against different system files and libraries than are available in the image. 
-
-If you need additional R packages not available in the image, you have two options. Firstly, you can open a PR to add the libraries to the image itself: https://github.com/andrjohns/stan-triton/
-
-Alternatively, you can build the R packages under the Stan image and have them stored in a local library in your home/work directory that the image can then re-use later.
-
-First, create a folder where you want to store your R packages, the following examples will use your work directory:
-```sh
-mkdir -p $WRKDIR/r-singularity
-```
-
-Next, call the Stan image specifying this directory as an R package library and then launch an R session:
-```sh
-sinteractive_stan --env R_LIBS_USER=$WRKDIR/r-singularity
-R
-```
-
-You'll be able to see your local directory included in the list of package library locations:
-```r
-> .libPaths()
-[1] "/scratch/work/johnsoa2/r-singularity"
-[2] "/home/stan_triton/R/library"         
-[3] "/usr/local/lib/R/site-library"       
-[4] "/usr/lib/R/site-library"             
-[5] "/usr/lib/R/library"  
-```
-
-Now, any R packages that you install while in the image will be installed to your local work directory folder and available across repeated calls to the image.
+For a quick tutorial on GPU-Acceleration in `cmdstanr` see this article: https://mc-stan.org/cmdstanr/articles/opencl.html
