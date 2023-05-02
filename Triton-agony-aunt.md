@@ -179,14 +179,9 @@ Will execute the `Rscript` command within the container. You can replace this `R
 
 ### R Packages
 
-Because the compiler toolchain and system libraries will differ between the image and the Triton cluster itself, mixing R packages built under Triton with those built under the image can result in errors when calling them. Instead, make sure that you only install packages using the image, and do not mount your own package library. The image is configured to install packages within your `/scratch` directory, but you need to first create the folder otherwise R will not recognise it. 
+Because the compiler toolchain and system libraries will differ between the image and the Triton cluster itself, mixing R packages built under Triton with those built under the image can result in errors when calling them. Instead, make sure that you only install packages using the image, and do not mount your own package library. The image is configured to install packages in your `/scratch` directory, under the `stan-triton/R` folder. This folder will be automatically created if it does not already exist.
 
-To do so, run:
-```sh
-mkdir -p /scratch/work/${USER}/stan-triton/R/library
-```
-
-Then you can install and use R packages as usual
+Then you can install and use R packages as usual.
 
 ### OpenCL Acceleration
 
