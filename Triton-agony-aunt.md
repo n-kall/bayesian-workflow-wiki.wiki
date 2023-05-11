@@ -188,6 +188,16 @@ mkdir -p /scratch/work/${USER}/stan-triton/R/library
 
 Then you can install and use R packages as usual
 
+### Installing `rstan`
+
+To install the latest version of `rstan` (on par with `cmdstan`), run:
+```r
+# Currently requires Eigen 3.4
+remotes::install_github("hsbadr/RcppEigen@develop")
+remotes::install_github("stan-dev/rstan@experimental", subdir="StanHeaders")
+remotes::install_github("stan-dev/rstan@experimental", subdir="rstan/rstan")
+```
+
 ### OpenCL Acceleration
 
 To use OpenCL/GPU acceleration within the image, you need to both request a GPU partition in your analysis script and launch the image with GPU support. Using the same example script from above, this is done by adding `#SBATCH --gres=gpu:1` to the configuration header, and adding `--nv` to the singularity call:
