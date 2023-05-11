@@ -190,12 +190,14 @@ Then you can install and use R packages as usual
 
 ### Installing `rstan`
 
-To install the latest version of `rstan` (on par with `cmdstan`), run:
+Pre-built packages for the latest version of `rstan` are `StanHeaders` are provided for easy use with the image. To install, run:
 ```r
-# Currently requires Eigen 3.4
-remotes::install_github("hsbadr/RcppEigen@develop")
-remotes::install_github("stan-dev/rstan@experimental", subdir="StanHeaders")
-remotes::install_github("stan-dev/rstan@experimental", subdir="rstan/rstan")
+# Need to make sure dependencies are already available:
+install.packages(c("RcppParallel","RcppEigen","inline","gridExtra","loo","V8","BH"))
+
+# Install binaries
+install.packages("/scratch/cs/bayes_ave/rstan/StanHeaders_2.32.1.9000_R_x86_64-pc-linux-gnu.tar.gz", repos = NULL)
+install.packages("/scratch/cs/bayes_ave/rstan/rstan_2.32.1.9000_R_x86_64-pc-linux-gnu.tar.gz", repos = NULL)
 ```
 
 ### OpenCL Acceleration
