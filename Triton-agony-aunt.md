@@ -222,3 +222,20 @@ singularity run --nv -B /scratch,/m,/l,/share /scratch/cs/bayes_ave/stan-triton.
 The `--nv` option is critical here, otherwise Triton will not provide GPU access to the image. 
 
 For a quick tutorial on GPU-Acceleration in `cmdstanr` see this article: https://mc-stan.org/cmdstanr/articles/opencl.html
+
+## Exposing Triton environment variables and saving slurm output
+
+It is sometimes interesting to access the job ID, array ID, or the number of cores requested by a Triton job in your `R` script. Well, you're in luck, these three can be retrieved painlessly with
+
+``` r
+job_id <- Sys.getenv("SLURM_ARRAY_JOB_ID", 0)
+array_id <- Sys.getenv("SLURM_ARRAY_TASK_ID", 0)
+ncores <- as.integer(Sys.getenv("SLURM_JOB_CPUS_PER_NODE", 2))
+```
+
+Once we have run the Triton job from the root project directory, it will automatically spit out all output into a `slurm-%A_%a.out` file (`%A` here being the environment variable identifying the job ID, and `%a` the array ID) and dump this file into your root directory. So as not to clog up your root directory with such `slurm*.out` files, create a specific directory in which you wish these files to be dumped, say `slurm_output`, and add in the following to header of the bash script executing the job
+
+``` sh
+#SBATCH --output=slurm_ouput/%A_%a.out
+
+```
