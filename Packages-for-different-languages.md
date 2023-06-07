@@ -12,11 +12,15 @@ Add packages for different programming languages here:
 
 # python
 
+To manage environments, [poetry](https://python-poetry.org/)
+
 - bambi
 - kulprit
 - arviz
 
 # julia
+
+To set up julia, [juliaup](https://github.com/JuliaLang/juliaup)
 
 - _**Revise.jl**_
 - Arviz.jl
