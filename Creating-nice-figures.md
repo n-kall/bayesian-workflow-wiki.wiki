@@ -9,6 +9,7 @@
 - RStudio: Tools -> Global Options -> Sweave -> LaTeX Editing and Compilation -> Use tinytex when compiling .tex files.
 - Use `geom_function()` for plotting analytical distributions 
 - ggplot2 tricks: https://github.com/teunbrand/ggplot_tricks#readme
+- direct labelling: `directlabels` package
 
 # Python
 
