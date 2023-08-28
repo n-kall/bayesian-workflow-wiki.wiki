@@ -10,6 +10,7 @@
 - Use `geom_function()` for plotting analytical distributions 
 - ggplot2 tricks: https://github.com/teunbrand/ggplot_tricks#readme
 - direct labelling: `directlabels` package
+- misc improvements to ggplot2: `lemon` `cowplot`
 
 # Python
 
