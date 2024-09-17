@@ -10,4 +10,5 @@
 - [priorsense](https://github.com/n-kall/priorsense)
 - [projpred](https://github.com/stan-dev/projpred)
 - [rstan](https://github.com/stan-dev/rstan)
+- [rstantools](https://github.com/stan-dev/rstantools)
 - [SBC](https://github.com/hyunjimoon/SBC)
