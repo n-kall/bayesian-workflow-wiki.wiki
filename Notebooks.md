@@ -5,7 +5,7 @@ Put .qmd after the link to download the qmd file.
 
 ## Quarto tricks
 
-### Wrapping code and output in PDF
+### Wrap code and output in PDF
 A [github discussion](https://github.com/quarto-dev/quarto-cli/discussions/4121),
 suggest adding this to the YAML header of the quarto document. It seems to work.
 
